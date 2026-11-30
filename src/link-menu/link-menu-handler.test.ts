@@ -47,7 +47,7 @@ vi.mock('../link-occurrence/bases-link-occurrence.ts', () => ({ getBasesLinkOccu
 vi.mock('../link-editing/edit-link.ts', () => ({ createEditParsedLinkUrlAndAliasInPopover: vi.fn(), editParsedLinkAlias: vi.fn() }));
 // Only `parseLinks` is stubbed: the rest of the module is real, since the shared link-at-position lookup uses it too.
 vi.mock('@mnaoumov/obsidian-lib/parse-link', async (importOriginal) => ({
-  ...await importOriginal<typeof import('@mnaoumov/obsidian-lib/parse-link')>(),
+  ...(await importOriginal<typeof import('@mnaoumov/obsidian-lib/parse-link')>()),
   parseLinks: vi.fn()
 }));
 vi.mock('@mnaoumov/obsidian-lib/modals/select-item', () => ({ selectItem: vi.fn() }));

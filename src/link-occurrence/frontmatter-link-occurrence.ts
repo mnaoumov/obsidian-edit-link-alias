@@ -217,7 +217,7 @@ function collectFrontmatterReferences(app: App, sourceFile: TFile): FrontmatterL
 
   const parsedFrontmatterLinks = parseFrontmatterLinks(cache.frontmatter);
   const references: FrontmatterLinkCache[] = [
-    ...cache.frontmatterLinks ?? [],
+    ...(cache.frontmatterLinks ?? []),
     ...parsedFrontmatterLinks.frontmatterExternalLinks,
     ...parsedFrontmatterLinks.multiValueFrontmatterExternalLinks,
     ...parsedFrontmatterLinks.multiValueFrontmatterLinks

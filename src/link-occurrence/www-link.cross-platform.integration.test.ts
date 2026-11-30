@@ -266,7 +266,7 @@ async function runScenario(shape: LinkShape, gesture: Gesture): Promise<Scenario
     const urlFieldValue = await evalInObsidian({
       callback({ newAlias, popoverSelector }): string {
         const popoverEl = document.body.querySelector<HTMLElement>(popoverSelector);
-        const [aliasInputEl, urlInputEl] = [...popoverEl?.querySelectorAll('input') ?? []];
+        const [aliasInputEl, urlInputEl] = [...(popoverEl?.querySelectorAll('input') ?? [])];
         const okButtonEl = popoverEl?.querySelector<HTMLElement>('.ok-button');
         if (!aliasInputEl || !urlInputEl || !okButtonEl) {
           throw new Error('The link editor popover is missing its fields');
