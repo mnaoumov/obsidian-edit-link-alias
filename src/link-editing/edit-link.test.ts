@@ -1,8 +1,12 @@
 import type { ParseLinkResult } from '@mnaoumov/obsidian-lib/parse-link';
 import type { PopoverAnchor } from '@mnaoumov/obsidian-lib/popovers/popover-anchor';
-import type { App } from 'obsidian';
+import type {
+  App,
+  TextComponent
+} from 'obsidian';
 
 import { generateRawMarkdownLink } from '@mnaoumov/obsidian-lib/link';
+import { LinkPathInputSuggest } from '@mnaoumov/obsidian-lib/link-path-input-suggest';
 import { prompt } from '@mnaoumov/obsidian-lib/modals/prompt';
 import { editFieldsInPopover } from '@mnaoumov/obsidian-lib/popovers/field-popover';
 import { strictProxy } from '@mnaoumov/typescript-test-toolkit/strict-proxy';
@@ -24,6 +28,10 @@ vi.mock('@mnaoumov/obsidian-lib/link', () => ({
   generateRawMarkdownLink: vi.fn()
 }));
 
+vi.mock('@mnaoumov/obsidian-lib/link-path-input-suggest', () => ({
+  LinkPathInputSuggest: vi.fn()
+}));
+
 vi.mock('@mnaoumov/obsidian-lib/modals/prompt', () => ({
   prompt: vi.fn()
 }));
@@ -32,7 +40,10 @@ vi.mock('@mnaoumov/obsidian-lib/popovers/field-popover', () => ({
   editFieldsInPopover: vi.fn()
 }));
 
+const SOURCE_PATH = 'folder/source.md';
+
 const mockGenerateRawMarkdownLink = vi.mocked(generateRawMarkdownLink);
+const mockLinkPathInputSuggest = vi.mocked(LinkPathInputSuggest);
 const mockPrompt = vi.mocked(prompt);
 
 const mockEditFieldsInPopover = vi.mocked(editFieldsInPopover);
@@ -66,7 +77,8 @@ describe('editParsedLinkAlias', () => {
     await editParsedLinkAlias({
       app: createMockApp(),
       applyReplacement: vi.fn(),
-      parsedLink: createParsedLink({ alias: 'current' })
+      parsedLink: createParsedLink({ alias: 'current' }),
+      sourcePath: SOURCE_PATH
     });
 
     expect(mockPrompt).toHaveBeenCalledWith(
@@ -83,7 +95,8 @@ describe('editParsedLinkAlias', () => {
     await editParsedLinkAlias({
       app: createMockApp(),
       applyReplacement: vi.fn(),
-      parsedLink: createParsedLink({ url: 'target' })
+      parsedLink: createParsedLink({ url: 'target' }),
+      sourcePath: SOURCE_PATH
     });
 
     expect(mockPrompt).toHaveBeenCalledWith(
@@ -98,7 +111,8 @@ describe('editParsedLinkAlias', () => {
     await editParsedLinkAlias({
       app: createMockApp(),
       applyReplacement,
-      parsedLink: createParsedLink()
+      parsedLink: createParsedLink(),
+      sourcePath: SOURCE_PATH
     });
 
     expect(mockGenerateRawMarkdownLink).not.toHaveBeenCalled();
@@ -119,7 +133,8 @@ describe('editParsedLinkAlias', () => {
         isWikilink: true,
         title: 'the title',
         url: 'target'
-      })
+      }),
+      sourcePath: SOURCE_PATH
     });
 
     expect(mockGenerateRawMarkdownLink).toHaveBeenCalledWith({
@@ -147,7 +162,8 @@ describe('editParsedLinkAlias', () => {
         isWikilink: false,
         raw: '[click here](https://example.com)',
         url: 'https://example.com'
-      })
+      }),
+      sourcePath: SOURCE_PATH
     });
 
     expect(mockGenerateRawMarkdownLink).toHaveBeenCalledWith({
@@ -177,7 +193,8 @@ describe('createEditParsedLinkUrlAndAliasInPopover', () => {
     await createEditParsedLinkUrlAndAliasInPopover(anchor)({
       app: createMockApp(),
       applyReplacement: vi.fn(),
-      parsedLink: createParsedLink({ alias: 'current', url: 'target' })
+      parsedLink: createParsedLink({ alias: 'current', url: 'target' }),
+      sourcePath: SOURCE_PATH
     });
 
     expect(mockEditFieldsInPopover).toHaveBeenCalledWith({
@@ -191,10 +208,44 @@ describe('createEditParsedLinkUrlAndAliasInPopover', () => {
         {
           defaultValue: 'target',
           key: 'url',
-          name: 'URL'
+          name: 'URL',
+          onCreate: expect.any(Function) as unknown
         }
       ]
     });
+  });
+
+  it('should attach a link path suggest to the url field of an internal link', async () => {
+    mockEditFieldsInPopover.mockResolvedValue(null);
+    const app = createMockApp();
+
+    await createEditParsedLinkUrlAndAliasInPopover(createTestAnchor())({
+      app,
+      applyReplacement: vi.fn(),
+      parsedLink: createParsedLink({ isExternal: false, url: 'target' }),
+      sourcePath: SOURCE_PATH
+    });
+
+    const urlField = mockEditFieldsInPopover.mock.calls[0]?.[0].fields.find((field) => field.key === 'url');
+    const inputEl = document.createElement('input');
+    urlField?.onCreate?.(strictProxy<TextComponent>({ inputEl }));
+
+    expect(mockLinkPathInputSuggest).toHaveBeenCalledWith({ app, inputEl, sourcePath: SOURCE_PATH });
+  });
+
+  it('should attach no suggest to the url field of an external link', async () => {
+    mockEditFieldsInPopover.mockResolvedValue(null);
+
+    await createEditParsedLinkUrlAndAliasInPopover(createTestAnchor())({
+      app: createMockApp(),
+      applyReplacement: vi.fn(),
+      parsedLink: createParsedLink({ isExternal: true, isWikilink: false, url: 'https://example.com' }),
+      sourcePath: SOURCE_PATH
+    });
+
+    const urlField = mockEditFieldsInPopover.mock.calls[0]?.[0].fields.find((field) => field.key === 'url');
+    expect(urlField).toBeDefined();
+    expect(urlField?.onCreate).toBeUndefined();
   });
 
   it('should offer the alias for editing first, so it is the field the popover focuses', async () => {
@@ -203,7 +254,8 @@ describe('createEditParsedLinkUrlAndAliasInPopover', () => {
     await createEditParsedLinkUrlAndAliasInPopover(createTestAnchor())({
       app: createMockApp(),
       applyReplacement: vi.fn(),
-      parsedLink: createParsedLink({ alias: 'current', url: 'target' })
+      parsedLink: createParsedLink({ alias: 'current', url: 'target' }),
+      sourcePath: SOURCE_PATH
     });
 
     /*
@@ -220,7 +272,8 @@ describe('createEditParsedLinkUrlAndAliasInPopover', () => {
     await createEditParsedLinkUrlAndAliasInPopover(createTestAnchor())({
       app: createMockApp(),
       applyReplacement: vi.fn(),
-      parsedLink: createParsedLink({ url: 'target' })
+      parsedLink: createParsedLink({ url: 'target' }),
+      sourcePath: SOURCE_PATH
     });
 
     expect(mockEditFieldsInPopover).toHaveBeenCalledWith(
@@ -240,7 +293,8 @@ describe('createEditParsedLinkUrlAndAliasInPopover', () => {
     await createEditParsedLinkUrlAndAliasInPopover(createTestAnchor())({
       app: createMockApp(),
       applyReplacement,
-      parsedLink: createParsedLink()
+      parsedLink: createParsedLink(),
+      sourcePath: SOURCE_PATH
     });
 
     expect(mockGenerateRawMarkdownLink).not.toHaveBeenCalled();
@@ -261,7 +315,8 @@ describe('createEditParsedLinkUrlAndAliasInPopover', () => {
         isWikilink: true,
         title: 'the title',
         url: 'target'
-      })
+      }),
+      sourcePath: SOURCE_PATH
     });
 
     expect(mockGenerateRawMarkdownLink).toHaveBeenCalledWith({

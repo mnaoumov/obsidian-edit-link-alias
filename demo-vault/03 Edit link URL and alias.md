@@ -22,6 +22,12 @@ Or do it by hand on the examples below:
 3. A pop-up appears with two fields, pre-filled with the current **URL** and **alias**. Edit either or both and press **OK**.
 4. The link is rewritten in place - both the target and the display text - preserving whether it is a wikilink, a markdown link, or an embed.
 
+## Pick a new target from suggestions
+
+For an internal link, the **URL** field suggests notes as you type, so you pick the new target instead of typing its path. Type `#` after a note's name to get that note's headings, or a bare `#` for the headings of the note you are in. Pick a suggestion with the arrow keys and `Enter`, or click it: the pop-up stays open, so you can still change the alias before pressing **OK**.
+
+External links get no suggestions, since there is nothing in the vault to complete them from.
+
 ## Internal wikilinks
 
 - Change the target and the alias: [the opening note](<./First target.md>)
