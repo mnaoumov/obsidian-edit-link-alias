@@ -195,7 +195,7 @@ describe('Edit link URL and alias via link context menu', () => {
         }
 
         function getPopoverInputEls(): HTMLInputElement[] {
-          return [...getPopoverEl()?.querySelectorAll('input') ?? []];
+          return [...(getPopoverEl()?.querySelectorAll('input') ?? [])];
         }
 
         for (const path of [sourcePath, targetPath]) {

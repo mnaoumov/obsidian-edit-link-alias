@@ -90,8 +90,8 @@ async function didResolve(options: ResolveOptions = {}): Promise<boolean> {
     linkTarget: options.linkTarget ?? {},
     showCouldNotLocateNotice,
     sourceFile: getSourceFile(),
-    ...propertyKey !== undefined && { propertyKey },
-    ...rawLink !== undefined && { rawLink }
+    ...(propertyKey !== undefined && { propertyKey }),
+    ...(rawLink !== undefined && { rawLink })
   });
 }
 

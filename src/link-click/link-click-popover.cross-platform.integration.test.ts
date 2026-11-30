@@ -303,7 +303,7 @@ async function applyPopoverEdit(contextId: ContextId<ClickSuiteContext>, initial
   await evalInObsidian({
     callback({ newAlias, newUrl, popoverSelector }): void {
       const popoverEl = document.body.querySelector<HTMLElement>(popoverSelector);
-      const [aliasInputEl, urlInputEl] = [...popoverEl?.querySelectorAll('input') ?? []];
+      const [aliasInputEl, urlInputEl] = [...(popoverEl?.querySelectorAll('input') ?? [])];
       const okButtonEl = popoverEl?.querySelector<HTMLElement>('.ok-button');
       if (!urlInputEl || !aliasInputEl || !okButtonEl) {
         throw new Error('The link editor popover is missing its fields');
