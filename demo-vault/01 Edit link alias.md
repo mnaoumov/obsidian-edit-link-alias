@@ -1,6 +1,6 @@
 # Edit link alias
 
-The **Edit link alias** command changes the **display text** (alias) of the link under your cursor, leaving the link target untouched. It works on internal `[[wikilinks]]` and on `[markdown](links)` alike.
+The `Edit link alias` command changes the **display text** (alias) of the link under your cursor, leaving the link target untouched. It works on internal `[[wikilinks]]` and on `[markdown](links)` alike.
 
 ## Try it
 
