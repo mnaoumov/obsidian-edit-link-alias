@@ -115,6 +115,7 @@ export async function editLinkAtEditorCursor(params: EditLinkAtEditorCursorParam
     applyReplacement: (newRawLink) => {
       editor.replaceRange(newRawLink, { ch: link.startCh, line: link.line }, { ch: link.endCh, line: link.line });
     },
-    parsedLink: link.parseLinkResult
+    parsedLink: link.parseLinkResult,
+    sourcePath: sourceFile?.path ?? ''
   });
 }

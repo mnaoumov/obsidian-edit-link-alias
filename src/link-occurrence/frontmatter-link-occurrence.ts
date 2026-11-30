@@ -172,7 +172,8 @@ export async function didResolveAndEditFrontmatterLink(params: DidResolveAndEdit
         showCouldNotLocateNotice();
       }
     },
-    parsedLink: candidate.parsedLink
+    parsedLink: candidate.parsedLink,
+    sourcePath: sourceFile.path
   });
 
   return true;

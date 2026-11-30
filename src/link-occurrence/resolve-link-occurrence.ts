@@ -270,7 +270,8 @@ async function didEditLinkAtPosition(params: TryEditLinkAtPositionParams): Promi
         { ch: linkAtPosition.endCh, line: linkAtPosition.line }
       );
     },
-    parsedLink
+    parsedLink,
+    sourcePath: sourceFile.path
   });
   return true;
 }
@@ -354,7 +355,8 @@ async function didEditLinkOccurrenceViaSourceScan(params: EditLinkOccurrenceViaS
         showCouldNotLocateNotice();
       }
     },
-    parsedLink: match.parsedLink
+    parsedLink: match.parsedLink,
+    sourcePath: sourceFile.path
   });
 
   return true;

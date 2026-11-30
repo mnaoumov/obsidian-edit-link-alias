@@ -1,9 +1,13 @@
 import type { ParseLinkResult } from '@mnaoumov/obsidian-lib/parse-link';
 import type { PopoverAnchor } from '@mnaoumov/obsidian-lib/popovers/popover-anchor';
-import type { App } from 'obsidian';
+import type {
+  App,
+  TextComponent
+} from 'obsidian';
 import type { Promisable } from 'type-fest';
 
 import { generateRawMarkdownLink } from '@mnaoumov/obsidian-lib/link';
+import { LinkPathInputSuggest } from '@mnaoumov/obsidian-lib/link-path-input-suggest';
 import { prompt } from '@mnaoumov/obsidian-lib/modals/prompt';
 import { editFieldsInPopover } from '@mnaoumov/obsidian-lib/popovers/field-popover';
 
@@ -38,6 +42,11 @@ export interface EditParsedLinkParams {
    * The parsed link being edited.
    */
   readonly parsedLink: ParseLinkResult;
+
+  /**
+   * The path of the note the link is written in. Internal link paths are resolved and suggested relative to it.
+   */
+  readonly sourcePath: string;
 }
 
 /**
@@ -54,8 +63,10 @@ export interface EditParsedLinkParams {
 export function createEditParsedLinkUrlAndAliasInPopover(anchor: PopoverAnchor): EditParsedLink {
   return async (params: EditParsedLinkParams): Promise<void> => {
     const {
+      app,
       applyReplacement,
-      parsedLink
+      parsedLink,
+      sourcePath
     } = params;
 
     const edited = await editFieldsInPopover({
@@ -75,7 +86,16 @@ export function createEditParsedLinkUrlAndAliasInPopover(anchor: PopoverAnchor):
         {
           defaultValue: parsedLink.url,
           key: 'url',
-          name: 'URL'
+          name: 'URL',
+          /*
+           * An internal link's URL is a link path, so it completes to notes and, after #, their headings.
+           * An external URL gets no suggest: there is nothing in the vault to complete it from.
+           */
+          ...(!parsedLink.isExternal && {
+            onCreate: (textComponent: TextComponent): void => {
+              new LinkPathInputSuggest({ app, inputEl: textComponent.inputEl, sourcePath });
+            }
+          })
         }
       ]
     });
