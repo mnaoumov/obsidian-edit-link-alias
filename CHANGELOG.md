@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 1.7.0
+
+This release has 2 new features, 1 fix and 5 documentation changes. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **settings:** add the command switches for the context-menu commands
+- suggest notes and headings in the link editor's URL field
+
+### Fixed
+
+- offer the link commands with the caret right before a link
+
+### Documentation
+
+- **readme:** add the missing comma to the Debugging section
+- write bare command names as code
+- write command names as one code span
+- say the Open demo vault command is desktop-only
+- refresh the See also section with Smart Links and Tags
+
 ## 1.6.1
 
 This release has 4 documentation changes. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
