@@ -36,7 +36,11 @@
     "wdio",
     "Wikilink",
     "wikilink",
-    "wikilinks"
+    "wikilinks",
+    "dprint",
+    "edgedriver",
+    "esbuild",
+    "geckodriver"
   ],
   "ignoreWords": [],
   "import": [],
