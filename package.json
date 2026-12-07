@@ -1,7 +1,7 @@
 {
   "name": "edit-link-alias",
   "version": "1.7.0",
-  "description": "Adds edit link alias command.",
+  "description": "Edit a link's display text and target in one pop-up, from a command, the context menu or Alt+click, in notes, properties and Bases.",
   "keywords": [],
   "homepage": "https://github.com/mnaoumov/obsidian-edit-link-alias#readme",
   "bugs": "https://github.com/mnaoumov/obsidian-edit-link-alias/issues",

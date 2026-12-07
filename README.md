@@ -4,7 +4,7 @@
 
 Changing what a link *says* in [Obsidian](https://obsidian.md/) means editing the raw link text by hand — finding the `|` in a wikilink or the right pair of brackets in a markdown link, in the middle of a sentence, without breaking either. In Reading view you cannot do it at all without switching modes.
 
-This plugin edits the link under your cursor through a small pop-up: **Edit link alias** changes just the display text, and **Edit link (URL and alias)** changes the target and the text together. Both work on wikilinks, markdown links, external links and links in a note's properties, from the Command Palette, the right-click menu, or `Alt` + clicking the link itself.
+This plugin edits the link under your cursor through a small pop-up: **Edit link alias** changes just the display text, and **Edit link (URL and alias)** changes the target and the text together. Both work on wikilinks, markdown links, external links, links in a note's properties and links in Bases tables, from the Command Palette, the right-click menu, or `Alt` + clicking the link itself, in Reading view, Live Preview and Source mode.
 
 <!-- markdownlint-disable MD033 -->
 
