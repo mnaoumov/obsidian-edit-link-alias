@@ -1,7 +1,7 @@
 {
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov/",
-  "description": "Adds edit link alias command.",
+  "description": "Edit a link's display text and target in one pop-up, from a command, the context menu or Alt+click, in notes, properties and Bases.",
   "fundingUrl": "https://www.buymeacoffee.com/mnaoumov",
   "id": "edit-link-alias",
   "isDesktopOnly": false,
