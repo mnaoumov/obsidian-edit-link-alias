@@ -63,7 +63,16 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 
 - **`https://mnaoumov.dev/obsidian-edit-link-alias/` is the demo vault, built by `npm run docs:build`** (`@mnaoumov/obsidian-dev-toolkit`'s `buildPluginDocsSite`, configured in `scripts/docs-site-config.ts`). `00 Start.md` is the index and every other root note a guide page, so the README's `More:` and Documentation links point at `guides/<slug>/`, the slug being the note name without its number. Rename a note and those links break.
 - **`.github/workflows/build-pages.yml` deploys it** on a published release and on a manual dispatch from `main` (`gh workflow run build-pages.yml --ref main`). Pages takes its source from `GitHub Actions`. The build owns `docs/src/content/docs/index.md`, `guides/`, `vault/`, `docs/public/vault-files/` and `docs/public/og/`, all gitignored.
-- **An image a note shows lives in `Materials/<note>/`, never under `_assets/`**: the site generator skips every `_assets` path, so an embed of one stays a raw path and `astro build` fails with `ImageNotFound`. `_assets/` keeps only the CodeScript Toolkit modules.
+- **An image a note shows lives in `Materials/<note>/`, never under `_assets/`**: the site generator skips every `_assets` path, so an embed of one stays a raw path and `astro build` fails with `ImageNotFound`. `_assets/` keeps only the `CodeScript Toolkit` modules.
+
+## The README hero film
+
+`src/captures/alt-click-edit.desktop-capture.integration.test.ts` records it, and `npm run capture:films` encodes it into `images/films/` (`npm run build` first: the stale-build guard refuses an older build). It `Alt` + clicks a link in Live Preview with a trusted click, types a new alias into the pop-up with trusted key presses, and presses OK. The last step puts the note's text back and reopens it in a fresh tab, so `encode-demo-films --loop=fail` sees the last frame equal the first. Two things broke that equality and are handled on purpose:
+
+- **The pointer is parked on an empty spot** every time the note is opened: after the click it would still sit on the link, which is then drawn in its hover color.
+- **The inline title is hidden by a stylesheet, not by the `showInlineTitle` setting**: a late config reload turned the setting back on mid-film, so the note's heading showed twice.
+
+The `capture-films:desktop` and `capture-screenshots:desktop` projects in `scripts/vitest-config.ts` each name their own files, so one capture never re-records the other.
 
 ## Testing notes
 
