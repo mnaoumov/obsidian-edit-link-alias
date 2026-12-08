@@ -2,52 +2,81 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-edit-link-alias)](https://github.com/mnaoumov/obsidian-edit-link-alias/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27edit-link-alias%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/edit-link-alias) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-edit-link-alias?label=Obsidian)](https://github.com/mnaoumov/obsidian-edit-link-alias/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-edit-link-alias)
 
-Changing what a link *says* in [Obsidian](https://obsidian.md/) means editing the raw link text by hand — finding the `|` in a wikilink or the right pair of brackets in a markdown link, in the middle of a sentence, without breaking either. In Reading view you cannot do it at all without switching modes.
-
-This plugin edits the link under your cursor through a small pop-up: **Edit link alias** changes just the display text, and **Edit link (URL and alias)** changes the target and the text together. Both work on wikilinks, markdown links, external links, links in a note's properties and links in Bases tables, from the Command Palette, the right-click menu, or `Alt` + clicking the link itself, in Reading view, Live Preview and Source mode.
+Edits a link's display text and target in one pop-up, from a command, the context menu or `Alt` + click, in notes, properties and Bases.
 
 <!-- markdownlint-disable MD033 -->
 
-<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="Links that read like file names and raw URLs" width="600"></a>
-
-<details>
-<summary>More screenshots</summary>
-
-<div>
-<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Edit link alias: change what a link SAYS" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-desktop-3.png"><img src="images/screenshots/screenshot-desktop-3.png" alt="...and the target never moved: Obsidian Help" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-desktop-4.png"><img src="images/screenshots/screenshot-desktop-4.png" alt="Or edit the target and the label together" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-desktop-5.png"><img src="images/screenshots/screenshot-desktop-5.png" alt="Alt-click any link to edit it where it sits" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-mobile-1.png"><img src="images/screenshots/screenshot-mobile-1.png" alt="Links that read like file names and raw URLs" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-mobile-2.png"><img src="images/screenshots/screenshot-mobile-2.png" alt="Edit link alias: change what a link SAYS" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-mobile-3.png"><img src="images/screenshots/screenshot-mobile-3.png" alt="...and the target never moved: Obsidian Help" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-mobile-4.png"><img src="images/screenshots/screenshot-mobile-4.png" alt="Or edit the target and the label together" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-mobile-5.png"><img src="images/screenshots/screenshot-mobile-5.png" alt="Long-press a link to reach it from the menu" width="270"></a>
-</div>
-
-</details>
+<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/films/alt-click-edit.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-edit-link-alias/HEAD/images/films/alt-click-edit.png"><img src="images/films/alt-click-edit.gif" alt="A link that reads like a file name is Alt-clicked in Live Preview, the pop-up opens on its alias, a new alias is typed, and the link shows it while it still opens the same note" width="600"></picture></a>
 
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+- Change what a link says without hunting for the `|` or the brackets, in wikilinks, markdown links and external links.
+- Edit the target and the text together, with note and heading suggestions for an internal target.
+- `Alt` + click a link to edit it where it sits, in Reading view, Live Preview and Source mode, on desktop and mobile.
+- Links in properties and in Bases tables are edited too, and the YAML stays valid.
 
-**The documentation is a demo vault.** Every feature has a note that explains what it does and why you would want it, with links of every kind already in place to edit.
+## Quick start
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/edit-link-alias) and enable it.
+2. Open a note with a link in it, hold `Alt` (`Option` on macOS) and click the link.
+3. Type the new text in the pop-up and press `Enter`: the link says it, and still opens the same note.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+The documentation is an interactive demo vault, with buttons that open a link playground and the editor for you. You can open it by:
 
-1. Running the `Edit Link Alias: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
-2. Downloading `edit-link-alias-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-edit-link-alias/releases). It unzips into a single `edit-link-alias-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+1. [Browsing it online](https://mnaoumov.dev/obsidian-edit-link-alias/), with nothing installed.
+2. Running the `Edit Link Alias: Open demo vault` command, on desktop.
+3. Downloading `edit-link-alias-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-edit-link-alias/releases).
 
-## What it does
+## Feature tour
 
-- **Edit a link's display text** without hunting for the `|` or the brackets. [01 Edit link alias](<./demo-vault/01 Edit link alias.md>)
-- **Edit the target and the text together**, in one two-field pop-up. For an internal link the target field suggests notes and, after `#`, their headings. [03 Edit link URL and alias](<./demo-vault/03 Edit link URL and alias.md>)
-- **`Alt` + click a link to edit it** — in Reading view, Live Preview and source mode, on desktop and mobile. It opens on the alias with the text selected, since that is the more common edit, and `Tab` moves to the URL. `Alt` + click is used because Obsidian gives it no meaning on a link, so nothing you already do changes. [04 Alt click a link to edit it](<./demo-vault/04 Alt click a link to edit it.md>)
-- **External links** work the same way, including an address written without `https://`, such as `www.example.com`. [02 External links](<./demo-vault/02 External links.md>)
-- **Links in properties** are editable too, written back through the frontmatter so the value stays valid YAML — with the two consequences that follow from that. That includes a link shown in a **Base**, which is written to the note in its row. [05 Frontmatter links](<./demo-vault/05 Frontmatter links.md>)
+### Edit a link's display text
+
+`Edit Link Alias: Edit link alias` asks only for the text a link shows, for the link under the cursor, and leaves its target and its kind alone: a wikilink stays a wikilink, a markdown link stays a markdown link.
+
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Edit link alias: change what a link SAYS" width="600"></a>
+
+<!-- markdownlint-enable MD033 -->
+
+More: [Edit link alias](https://mnaoumov.dev/obsidian-edit-link-alias/guides/edit-link-alias/), [External links](https://mnaoumov.dev/obsidian-edit-link-alias/guides/external-links/)
+
+### Edit the target and the text together
+
+`Edit Link Alias: Edit link (URL and alias)` opens a two-field pop-up at the link. It opens on the alias with the text selected, since that is the more common edit, and `Tab` moves to the target, where an internal link suggests notes and, after `#`, their headings.
+
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/images/screenshots/screenshot-desktop-4.png"><img src="images/screenshots/screenshot-desktop-4.png" alt="Or edit the target and the label together" width="600"></a>
+
+<!-- markdownlint-enable MD033 -->
+
+More: [Edit link URL and alias](https://mnaoumov.dev/obsidian-edit-link-alias/guides/edit-link-url-and-alias/)
+
+### `Alt` + click, or the menu
+
+`Alt` + click opens the same pop-up on any link, anywhere on it, whatever the cursor is doing. Obsidian gives `Alt` + click no meaning on a link, so a plain click still opens it and `Ctrl` + click still opens a new tab. Both editors are also in the editor right-click menu, and in the menu a long-press or a Reading-view right-click raises on a link.
+
+More: [Alt + click a link to edit it](https://mnaoumov.dev/obsidian-edit-link-alias/guides/alt-click-a-link-to-edit-it/)
+
+### Links in properties and Bases
+
+A link in a note's properties is written back through the YAML, so the value stays valid. A link shown in a Base is written to the note in its row.
+
+More: [Frontmatter links](https://mnaoumov.dev/obsidian-edit-link-alias/guides/frontmatter-links/)
+
+## Documentation
+
+- [Documentation](https://mnaoumov.dev/obsidian-edit-link-alias/): the demo vault as a website, one guide per feature.
+- [Edit link alias](https://mnaoumov.dev/obsidian-edit-link-alias/guides/edit-link-alias/): the alias-only editor, on wikilinks and markdown links.
+- [External links](https://mnaoumov.dev/obsidian-edit-link-alias/guides/external-links/): web links, including an address written without `https://`.
+- [Edit link URL and alias](https://mnaoumov.dev/obsidian-edit-link-alias/guides/edit-link-url-and-alias/): the two-field editor and its note and heading suggestions.
+- [Alt + click a link to edit it](https://mnaoumov.dev/obsidian-edit-link-alias/guides/alt-click-a-link-to-edit-it/): the gesture in every view mode, the menu, and its setting.
+- [Frontmatter links](https://mnaoumov.dev/obsidian-edit-link-alias/guides/frontmatter-links/): links in properties and in Bases, and what writing them through the YAML changes.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `edit-link-alias`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-edit-link-alias/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-edit-link-alias/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-edit-link-alias).
 
 ## See also
 
@@ -62,32 +91,6 @@ A copy of the vault ships with every release. You can access it via any of the f
 | [`Smart Links and Tags`](https://community.obsidian.md/plugins/smart-links-and-tags) | Dialog for a markdown link's text and URL, from a hover button or a command, with Remove link; paste menu; `@` note mentions; tag picker | Covers part of it: also wikilinks, properties and Reading view; no paste menu, mentions or tags |
 
 Last searched for similar plugins on 2026-11-21.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/edit-link-alias).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-edit-link-alias).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `edit-link-alias`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 
