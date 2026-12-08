@@ -34,6 +34,7 @@ import {
 } from 'obsidian-integration-testing';
 import { getTemporaryVault } from 'obsidian-integration-testing/vitest-global-setup-plugin';
 import {
+  afterAll,
   beforeAll,
   describe,
   expect,
@@ -84,6 +85,16 @@ const IMAGES_DIRECTORY = join(process.cwd(), 'images', 'screenshots');
  */
 let setupDiagnostics: unknown;
 
+afterAll(async () => {
+  // Puts the inline title setting back and lets `vault.reloadConfig` through again.
+  await evalInObsidian({
+    async callback({ lib: { getVaultConfigOverride } }): Promise<void> {
+      await getVaultConfigOverride()?.restore();
+    },
+    vaultPath: vaultPath()
+  });
+});
+
 beforeAll(async () => {
   const vault = getTemporaryVault();
 
@@ -95,7 +106,7 @@ beforeAll(async () => {
   await vault.syncToDevice();
 
   setupDiagnostics = await evalInObsidian({
-    async callback({ app, fontSizeInPixels, lib: { waitUntil }, subjectNotePath }) {
+    async callback({ app, fontSizeInPixels, lib: { useVaultConfig, waitUntil }, subjectNotePath }) {
       // A closure runs inside ONE Appium `execute/sync` call, which WebDriver
       // caps around 30s. A longer wait in here dies as an opaque `script
       // timeout` rather than a readable failure, so keep every wait under it.
@@ -110,11 +121,9 @@ beforeAll(async () => {
         timeoutInMilliseconds: SETTLE_TIMEOUT_IN_MILLISECONDS
       });
 
-      app.vault.setConfig('baseFontSize', fontSizeInPixels);
-      app.updateFontSize();
-
       // The note opens with its own `# H1`, so the inline title doubles it.
-      app.vault.setConfig('showInlineTitle', false);
+      await useVaultConfig({ values: { baseFontSize: fontSizeInPixels, showInlineTitle: false } });
+      app.updateFontSize();
       app.updateInlineTitleDisplay();
 
       await sleep(SETTLE_DELAY_IN_MILLISECONDS);

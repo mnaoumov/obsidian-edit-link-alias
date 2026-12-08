@@ -34,6 +34,7 @@ import {
 } from 'obsidian-integration-testing';
 import { getTemporaryVault } from 'obsidian-integration-testing/vitest-global-setup-plugin';
 import {
+  afterAll,
   beforeAll,
   describe,
   expect,
@@ -69,6 +70,16 @@ const NEW_URL_ALIAS = 'Obsidian Help';
 
 const IMAGES_DIRECTORY = join(process.cwd(), 'images', 'screenshots');
 
+afterAll(async () => {
+  // Puts the inline title setting back and lets `vault.reloadConfig` through again.
+  await evalInObsidian({
+    async callback({ lib: { getVaultConfigOverride } }): Promise<void> {
+      await getVaultConfigOverride()?.restore();
+    },
+    vaultPath: vaultPath()
+  });
+});
+
 beforeAll(async () => {
   const vault = getTemporaryVault();
 
@@ -85,7 +96,7 @@ beforeAll(async () => {
   await applyObsidianTheme({ theme: 'dark', vaultPath: vaultPath() });
 
   await evalInObsidian({
-    async callback({ app, lib: { waitUntil }, subjectNotePath }) {
+    async callback({ app, lib: { useVaultConfig, waitUntil }, subjectNotePath }) {
       /*
        * Under the transport's ~30s per-closure cap, not at it. At 30_000 this ceiling was unreachable: the
        * whole eval is killed at the cap first, and reported as a bare transport timeout naming the harness
@@ -108,7 +119,7 @@ beforeAll(async () => {
       app.workspace.rightSplit.collapse();
 
       // The note opens with its own `# H1`, so the inline title doubles it.
-      app.vault.setConfig('showInlineTitle', false);
+      await useVaultConfig({ values: { showInlineTitle: false } });
       app.updateInlineTitleDisplay();
 
       await sleep(SETTLE_DELAY_IN_MILLISECONDS);
