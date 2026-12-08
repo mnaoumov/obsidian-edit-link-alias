@@ -59,6 +59,12 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
   - Occurrence resolution: the editor **caret** + the shared link-at-position lookup in an editing view — the menu events carry no coordinates, so this is the one path that still relies on the caret (see the shared-resolution note above); a source-note scan (`vault.read` + `parseLinks`, `selectItem` to disambiguate multiple matches) in Reading view; the edit is applied via `editor.replaceRange` or `vault.process`.
   - Desktop de-duplication: on desktop a link right-click in the editor fires **both** `editor-menu` and `file-menu`(`link-context-menu`), so `isHandledByEditorMenu()` suppresses both menu items when the editor menu already shows them (desktop + `source` mode + cursor on a link). Mobile never suppresses.
 
+## The documentation site
+
+- **`https://mnaoumov.dev/obsidian-edit-link-alias/` is the demo vault, built by `npm run docs:build`** (`@mnaoumov/obsidian-dev-toolkit`'s `buildPluginDocsSite`, configured in `scripts/docs-site-config.ts`). `00 Start.md` is the index and every other root note a guide page, so the README's `More:` and Documentation links point at `guides/<slug>/`, the slug being the note name without its number. Rename a note and those links break.
+- **`.github/workflows/build-pages.yml` deploys it** on a published release and on a manual dispatch from `main` (`gh workflow run build-pages.yml --ref main`). Pages takes its source from `GitHub Actions`. The build owns `docs/src/content/docs/index.md`, `guides/`, `vault/`, `docs/public/vault-files/` and `docs/public/og/`, all gitignored.
+- **An image a note shows lives in `Materials/<note>/`, never under `_assets/`**: the site generator skips every `_assets` path, so an embed of one stays a raw path and `astro build` fails with `ImageNotFound`. `_assets/` keeps only the CodeScript Toolkit modules.
+
 ## Testing notes
 
 ### Three cross-platform suites wait in NODE, and there are TWO ceilings, not one
